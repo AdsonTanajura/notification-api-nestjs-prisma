@@ -3,7 +3,6 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
 }
 
 datasource db {
@@ -17,4 +16,6 @@ model Notification {
   category String
   readAt DateTime?
   createdAt DateTime @default(now())
+
+  @@index([recipientId])
 }
